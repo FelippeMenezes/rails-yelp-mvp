@@ -1,0 +1,14 @@
+<div class= "container">
+    <h1>New Review for <%= @restaurant.name %></h1>
+    <%= simple_form_for [@restaurant, @review] do |f| %>
+        <div class="form-group">
+            <%= f.input :rating, as: :select, collection: 0..5, prompt: "Select Rating", label: "Rating" %>
+        </div>
+        <div class="form-group">
+            <%= f.input :content, as: :text, label: "Content" %>
+        </div>
+        <div class="form-group">
+            <%= f.button :submit, "Submit Your Review", class: "btn btn-primary" %>
+        </div>
+    <% end %>
+</div> 

@@ -1,0 +1,22 @@
+<div class="container">
+    <h1> <%= @restaurant.name %> </h1>
+    <p> Address: <%= @restaurant.address %></p>
+    <p> Phone number: <%= @restaurant.phone_number %></p>
+    <p> Category: <%= @restaurant.category.capitalize %> </p>
+    
+    <% if @restaurant.reviews.empty? %>
+        <p>No reviews yet</p>
+    <% else %>
+        <h2> Last 5Reviews: </h2>
+        <ul>
+            <% @restaurant.reviews.last(5).each do |review| %>
+                <li>
+                    <strong>Rating:</strong> <%= '★' * review.rating %><br>
+                    <strong>Content:</strong> <%= review.content %>
+                </li>
+            <% end %>
+        </ul>
+    <% end %>
+
+    <%= link_to 'Add Review', new_restaurant_review_path(@restaurant), class: 'btn btn-primary' %>
+</div>

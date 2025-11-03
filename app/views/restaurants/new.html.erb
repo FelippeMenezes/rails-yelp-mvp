@@ -1,0 +1,9 @@
+<div class="container">
+    <%= simple_form_for @restaurant do |f| %>
+        <%= f.input :name %>
+        <%= f.input :address %>
+        <%= f.input :phone_number %>
+        <%= f.input :category, collection: ["chinese", "italian", "japanese", "french", "belgian"], type: "select", required: true %>
+        <%= f.submit "Create Restaurant", class: "btn btn-primary" %>
+    <% end %>
+</div>

@@ -1,0 +1,7 @@
+<div class="container">
+    <h1>Restaurants</h1>
+    <% @restaurants.each do |restaurant| %>
+        <ul><%= link_to restaurant.name, restaurant_path(restaurant), class: "text-decoration-none"%></ul>
+    <% end %>
+</div>
+
